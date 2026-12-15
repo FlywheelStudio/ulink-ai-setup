@@ -45,7 +45,7 @@ Call the `list_projects` MCP tool to verify the Ulinkly MCP server is connected.
        "mcpServers": {
          "ulink": {
            "command": "npx",
-           "args": ["-y", "@ulinkly/mcp-server@0.1.23"]
+           "args": ["-y", "@ulinkly/mcp-server@0.1.24"]
          }
        }
      }
@@ -57,7 +57,7 @@ Call the `list_projects` MCP tool to verify the Ulinkly MCP server is connected.
        "mcpServers": {
          "ulink": {
            "command": "npx",
-           "args": ["-y", "@ulinkly/mcp-server@0.1.23"]
+           "args": ["-y", "@ulinkly/mcp-server@0.1.24"]
          }
        }
      }
@@ -86,8 +86,9 @@ Then verify with `which ulink` again. If the user declines, note that Node.js (f
 
 If `list_projects` returned an authentication error (401, unauthorized, token expired):
 
-- Tell the user the MCP server needs to re-authenticate. The MCP server handles auth via browser-based OAuth — it should prompt automatically on the next call.
-- If authentication keeps failing, suggest removing and re-adding the MCP server, or setting the `ULINK_API_KEY` environment variable.
+- Call the MCP `authenticate` tool. It opens a browser sign-in; the MCP server does not prompt on its own.
+- `ULINK_API_KEY` does not fix this: an API key only covers SDK routes, and the project, domain and link tools need a signed-in account.
+- If authentication keeps failing, suggest removing and re-adding the MCP server.
 - **Stop here** if auth cannot be resolved.
 
 ---
